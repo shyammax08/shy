@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>சியாம் &amp; திவ்யா லட்சுமி | திருமண அழைப்பிதழ்</title>
+  <meta name="description" content="Tamil wedding e-invitation (திருமண அழைப்பிதழ்) for Syam and Divya Lakshmi, 10 &amp; 11 February 2027 at Ajantha Vijaya Shankar Mahal, Velachery Main Road, Chennai.">
+  
+  <!-- Google Fonts: Noto Serif Tamil -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE TYPOGRAPHY
+       ========================================================================== */
+    :root {
+      --g1: #F6E8BE;
+      --g2: #E5C675;
+      --g3: #D4AF37;
+      --g4: #B8860B;
+      --p9: #062630;
+      --p8: #0A3D4C;
+      --p7: #0E5A6D;
+      --f: "Noto Serif Tamil", "Latha", "Nirmala UI", "Tamil Sangam MN", Georgia, serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--f);
+      color: var(--g1);
+      line-height: 1.8;
+      background: linear-gradient(160deg, #062630, #0B4152 40%, #0E5A6D 70%, #072E3A) fixed;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Lock scrolling while the sealed envelope overlay is closed */
+    body.locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Animated Shimmering Gold Text Effect */
+    .gold {
+      background: linear-gradient(110deg, #C59B27, #E8C65B 30%, #FFF3C4 50%, #D4AF37 75%, #F6E8BE);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--g2);
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    .eb {
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      color: var(--g2);
+      font-weight: 600;
+    }
+
+    /* Ornamental Gold Divider */
+    .div {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .div i {
+      height: 1px;
+      width: 60px;
+      background: var(--g3);
+      opacity: 0.75;
+    }
+
+    .div b {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background: var(--g2);
+    }
+
+    /* ==========================================================================
+       2. WAX-SEALED SILK ENVELOPE OVERLAY (#env)
+       ========================================================================== */
+    #env {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--p9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: opacity 0.9s ease 0.6s, visibility 0.9s ease 0.6s;
+    }
+
+    #env.open {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Left & Right Patterned Silk Panels */
+    .pnl {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50%;
+      transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1) 0.1s;
+      background: radial-gradient(rgba(212, 175, 55, 0.2) 1px, transparent 1px) 0 0 / 22px 22px,
+                  linear-gradient(135deg, var(--p8), var(--p7) 50%, var(--p9));
+    }
+
+    .pl {
+      left: 0;
+      border-right: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .pr {
+      right: 0;
+      border-left: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    #env.open .pl {
+      transform: translateX(-105%);
+    }
+
+    #env.open .pr {
+      transform: translateX(105%);
+    }
+
+    /* Top Triangular Flap */
+    .flap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 56%;
+      background: linear-gradient(180deg, var(--p9), var(--p8) 60%, var(--p7));
+      clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+      transform-origin: top;
+      transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
+      text-align: center;
+      padding: clamp(24px, 7vh, 52px) 12px 0;
+    }
+
+    #env.open .flap {
+      transform: translateY(-105%);
+    }
+
+    .flap p {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--g2);
+    }
+
+    /* Envelope Footer Preview */
+    .ef {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: clamp(20px, 6vh, 56px);
+      text-align: center;
+      padding: 0 12px;
+      transition: transform 1s, opacity 0.6s;
+    }
+
+    #env.open .ef {
+      transform: translateY(110%);
+      opacity: 0;
+    }
+
+    .ef small {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--g2);
+    }
+
+    .ef .nm {
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .ef span {
+      font-size: 0.85rem;
+      color: #9fd6da;
+    }
+
+    /* Central Wax Seal & Tap Prompt */
+    .sw {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #seal {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      border: 0;
+      cursor: pointer;
+      background: radial-gradient(circle at 32% 28%, #FCE9A6, #D4AF37 32%, #9C7314 74%, #6D4E07);
+      box-shadow: inset 0 3px 6px rgba(255, 250, 224, 0.7),
+                  inset 0 -4px 8px rgba(68, 45, 2, 0.6),
+                  0 16px 36px rgba(3, 22, 28, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 2.8s ease-in-out infinite;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s;
+    }
+
+    #env.open #seal {
+      transform: scale(1.35) rotate(18deg);
+      opacity: 0;
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55), 0 16px 36px rgba(3, 22, 28, 0.65);
+      }
+      50% {
+        box-shadow: 0 0 0 18px rgba(212, 175, 55, 0), 0 20px 44px rgba(3, 22, 28, 0.7);
+      }
+    }
+
+    .in {
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #166E82, #0A3D4C 68%, #05222B);
+      border: 2px solid rgba(229, 198, 117, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--g2);
+      line-height: 1.3;
+    }
+
+    .in strong {
+      font-size: 1.45rem;
+    }
+
+    .in span {
+      font-size: 0.7rem;
+      color: #cbe8ea;
+    }
+
+    .tap {
+      margin-top: 22px;
+      padding: 9px 22px;
+      border-radius: 99px;
+      background: rgba(6, 38, 48, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      color: var(--g1);
+      font: 700 0.9rem var(--f);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .tap:hover {
+      background: rgba(10, 61, 76, 0.95);
+    }
+
+    .tap:active {
+      transform: scale(0.97);
+    }
+
+    /* ==========================================================================
+       3. NAVIGATION & BUTTONS
+       ========================================================================== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+    }
+
+    nav div {
+      max-width: 960px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(6, 38, 48, 0.8);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 99px;
+      padding: 6px 16px;
+    }
+
+    nav .lk {
+      display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    nav .lk a:hover {
+      color: var(--g2);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      border-radius: 99px;
+      font: 600 0.9rem var(--f);
+      padding: 9px 20px;
+      border: 1px solid rgba(229, 198, 117, 0.65);
+      color: var(--g1);
+      background: rgba(6, 38, 48, 0.8);
+      transition: filter 0.2s, transform 0.1s;
+      line-height: 1.5;
+    }
+
+    .btn:hover {
+      filter: brightness(1.25);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn.gd {
+      background: linear-gradient(90deg, var(--g4), var(--g3));
+      color: var(--p9);
+      border-color: var(--g1);
+    }
+
+    nav .btn {
+      padding: 5px 14px;
+    }
+
+    /* ==========================================================================
+       4. HERO SECTION (#top)
+       ========================================================================== */
+    header {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 96px 16px 56px;
+      position: relative;
+    }
+
+    .halo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(130vw, 820px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px dashed rgba(212, 175, 55, 0.3);
+      box-shadow: 0 0 120px rgba(38, 148, 163, 0.18);
+      pointer-events: none;
+    }
+
+    .arch {
+      position: relative;
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+      padding: 56px clamp(18px, 6vw, 44px) 40px;
+      border: 2px solid rgba(212, 175, 55, 0.7);
+      border-radius: min(46vw, 250px) min(46vw, 250px) 24px 24px;
+      background: rgba(6, 38, 48, 0.76);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 28px 70px rgba(3, 22, 28, 0.5);
+    }
+
+    .arch::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: min(44vw, 240px) min(44vw, 240px) 16px 16px;
+      pointer-events: none;
+    }
+
+    .u {
+      font-size: 1.35rem;
+      color: var(--g2);
+      line-height: 1.4;
+    }
+
+    .dei {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--g1);
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: clamp(2.1rem, 8.5vw, 3.2rem);
+      line-height: 1.5;
+      margin: 6px 0;
+    }
+
+    .nm1 {
+      font-weight: 700;
+      font-size: clamp(2.1rem, 9vw, 3.2rem);
+      line-height: 1.5;
+    }
+
+    .sub-en {
+      font-size: 0.95rem;
+      color: #cbe8ea;
+      letter-spacing: 0.03em;
+      margin-top: 2px;
+    }
+
+    .amp {
+      font-size: 1.6rem;
+      color: var(--g2);
+    }
+
+    .hd {
+      margin: 20px auto 8px;
+      max-width: 440px;
+      padding: 14px 10px;
+      border-top: 1px solid rgba(212, 175, 55, 0.6);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.6);
+      background: rgba(3, 22, 28, 0.6);
+      border-radius: 18px;
+    }
+
+    .hd b {
+      display: block;
+      font-size: 2.3rem;
+      line-height: 1.3;
+    }
+
+    .hd span {
+      color: var(--g1);
+      font-size: 1rem;
+    }
+
+    .cta {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .sc {
+      margin-top: 26px;
+      color: var(--g2);
+      font-size: 0.85rem;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+
+    .sc:hover {
+      transform: translateY(3px);
+    }
+
+    /* ==========================================================================
+       5. CONTENT SECTIONS, FAMILY CARDS, COUNTDOWN & EVENTS
+       ========================================================================== */
+    section {
+      padding: 80px 16px;
+      position: relative;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: auto;
+      text-align: center;
+    }
+
+    h2.t {
+      font-weight: 700;
+      font-size: clamp(1.7rem, 6vw, 2.6rem);
+      line-height: 1.6;
+    }
+
+    /* Countdown Section */
+    #cd {
+      background: rgba(6, 38, 48, 0.82);
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .cdg {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(8px, 2vw, 20px);
+      max-width: 700px;
+      margin: 30px auto 0;
+    }
+
+    .cdi {
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      border-radius: 18px;
+      padding: 18px 4px;
+      background: linear-gradient(180deg, var(--p8), var(--p9));
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cdi::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--g3), transparent);
+    }
+
+    .cdi b {
+      display: block;
+      font-size: clamp(1.8rem, 8vw, 3.2rem);
+      line-height: 1.2;
+    }
+
+    .cdi span {
+      font-size: 0.85rem;
+      color: var(--g2);
+      font-weight: 600;
+    }
+
+    #done {
+      display: none;
+      margin: 26px auto 0;
+      max-width: 520px;
+      border: 2px solid var(--g3);
+      border-radius: 18px;
+      padding: 18px;
+      background: var(--p8);
+    }
+
+    /* Traditional Invitation Letter */
+    .letter {
+      max-width: 760px;
+      margin: 30px auto 0;
+      font-size: 1.08rem;
+      line-height: 2;
+    }
+
+    .letter p {
+      margin-bottom: 14px;
+    }
+
+    .letter b {
+      color: var(--g2);
+    }
+
+    /* Family Lineage Cards */
+    .fam {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 34px;
+      text-align: center;
+    }
+
+    .fc {
+      background: rgba(3, 22, 28, 0.8);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 22px;
+      padding: 24px 18px;
+      font-size: 1rem;
+      line-height: 1.9;
+    }
+
+    .fc .who {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .fc .job {
+      font-size: 0.92rem;
+      color: #cbe8ea;
+      margin-top: 6px;
+    }
+
+    .fc small {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--g2);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    /* Events Cards */
+    .ev {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+      margin-top: 36px;
+    }
+
+    .card {
+      background: rgba(3, 22, 28, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      border-radius: 24px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      transition: transform 0.35s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card.main {
+      border: 2px solid var(--g3);
+      background: linear-gradient(180deg, var(--p8), var(--p9));
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 14px;
+      border-radius: 99px;
+      background: var(--p8);
+      color: var(--g2);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      margin-bottom: 10px;
+    }
+
+    .main .tag {
+      background: var(--g3);
+      color: var(--p9);
+    }
+
+    .card h3 {
+      font-size: 1.75rem;
+      line-height: 1.6;
+    }
+
+    .card p {
+      font-size: 1.02rem;
+    }
+
+    .card .info {
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      margin-top: 14px;
+      padding-top: 12px;
+    }
+
+    .card .btn {
+      width: 100%;
+      margin-top: 18px;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================================================
+       6. VENUE & MAP CARD (#vn)
+       ========================================================================== */
+    #vn {
+      background: rgba(6, 38, 48, 0.88);
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+    }
+
+    .vb {
+      max-width: 640px;
+      margin: 34px auto 0;
+      background: rgba(10, 61, 76, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      border-radius: 24px;
+      padding: 26px;
+      font-size: 1.08rem;
+      line-height: 1.9;
+    }
+
+    .vb h3 {
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+
+    .map {
+      display: block;
+      position: relative;
+      margin: 18px 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      min-height: 230px;
+      background: #0B4152;
+      transition: border-color 0.25s;
+    }
+
+    .map:hover {
+      border-color: var(--g2);
+    }
+
+    .map svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map em {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(6, 38, 48, 0.88);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      border-radius: 12px;
+      padding: 6px;
+      font-style: normal;
+      font-size: 0.9rem;
+      color: var(--g2);
+      font-weight: 600;
+    }
+
+    .vbt {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    /* Parents Sign-off Grid */
+    .sg {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 760px;
+      margin: 40px auto 0;
+      font-size: 1.05rem;
+      line-height: 1.9;
+    }
+
+    .sg div {
+      flex: 1;
+    }
+
+    .sg b {
+      color: var(--g2);
+    }
+
+    /* ==========================================================================
+       7. FOOTER, TOAST, PARTICLES & REVEAL ANIMATIONS
+       ========================================================================== */
+    footer {
+      background: rgba(6, 38, 48, 0.95);
+      border-top: 1px solid rgba(212, 175, 55, 0.45);
+      text-align: center;
+      padding: 48px 16px calc(48px + env(safe-area-inset-bottom, 0px));
+    }
+
+    footer .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 22px;
+    }
+
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 100px);
+      opacity: 0;
+      z-index: 70;
+      background: #F4FAF9;
+      color: var(--p9);
+      border: 1px solid var(--g3);
+      padding: 9px 20px;
+      border-radius: 99px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.3s;
+      pointer-events: none;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    #toast.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+    }
+
+    canvas#pt {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0.8;
+    }
+
+    /* Intersection Observer Scroll Reveal */
+    .rv {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s, transform 0.9s;
+    }
+
+    .rv.on {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 760px) {
+      .fam {
+        grid-template-columns: 1fr;
+      }
+      nav .lk {
+        display: none;
+      }
+      .sg {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition-duration: 0.01s !important;
+      }
+    }
+  </style>
+</head>
+<body class="locked">
+
+  <!-- ========================================================================
+       WAX-SEALED SILK ENVELOPE OVERLAY
+       ======================================================================== -->
+  <div id="env" role="dialog" aria-modal="true" aria-label="திருமண அழைப்பிதழ்">
+    <div class="pnl pl"></div>
+    <div class="pnl pr"></div>
+    <div class="ef">
+      <small>திருமண அழைப்பிதழ்</small>
+      <p class="nm gold">சியாம் &amp; திவ்யா லட்சுமி</p>
+      <span>10 &amp; 11 பிப்ரவரி 2027 • சென்னை</span>
+    </div>
+    <div class="flap">
+      <p>|| ஓம் கணேசாய நம ||</p>
+    </div>
+    <div class="sw">
+      <button id="seal" aria-label="அழைப்பிதழைத் திறக்க முத்திரையைத் தொடவும்">
+        <div class="in">
+          <strong class="gold">சி &amp; தி</strong>
+          <span>11 • 02 • 27</span>
+        </div>
+      </button>
+      <button class="tap" id="tap">முத்திரையைத் தொட்டுத் திறக்கவும்</button>
+    </div>
+  </div>
+
+  <!-- Ambient Floating Gold & Teal Particle Canvas -->
+  <canvas id="pt"></canvas>
+
+  <!-- ========================================================================
+       FLOATING TOP NAVIGATION BAR
+       ======================================================================== -->
+  <nav>
+    <div>
+      <a href="#top" class="gold" style="font-weight:700">சி &amp; தி</a>
+      <span class="lk">
+        <a href="#cd">நாள் கணக்கு</a>
+        <a href="#ev">நிகழ்வுகள்</a>
+        <a href="#vn">இடம்</a>
+      </span>
+      <button class="btn gd" onclick="gcal('w')">நாளைச் சேமி</button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       HERO SECTION (TEMPLE ARCH FRAME)
+       ======================================================================== -->
+  <header id="top">
+    <div class="halo"></div>
+    <div class="arch">
+      <p class="u">|| ஓம் கணேசாய நம ||</p>
+      <p class="dei">அன்புடையீர் வணக்கம், இறைவன் திருவருளால் நடைபெறும் எங்கள் இல்லத் திருமண விழாவிற்குத் தங்களை அன்போடு அழைக்கிறோம்.</p>
+      <div class="div"><i></i><b></b><i></i></div>
+      <h1 class="gold">திருமண அழைப்பிதழ்</h1>
+      <p class="nm1 gold">சியாம்</p>
+      <p class="amp">&amp;</p>
+      <p class="nm1 gold">திவ்யா லட்சுமி</p>
+      <p class="sub-en">Syam &amp; Divya Lakshmi</p>
+      <div class="hd">
+        <span>புதன்கிழமை • 10 &amp; 11 பிப்ரவரி 2027</span>
+        <b class="gold">11.02.2027</b>
+        <span>முகூர்த்தம்: காலை 6:00 – 7:30 மணி</span>
+      </div>
+      <p class="dei">அஜந்தா விஜய் சங்கர் மஹால் (Ajantha Vijaya Shankar Mahal)</p>
+      <p style="font-size:.95rem;color:var(--g2)">வேளச்சேரி மெயின் ரோடு, சென்னை</p>
+      <div class="cta">
+        <button class="btn gd" onclick="gcal('w')">நாளைச் சேமி</button>
+        <a class="btn" href="#ev">நிகழ்வுகள்</a>
+      </div>
+    </div>
+    <a class="sc" href="#letter">கீழே செல்க ↓</a>
+  </header>
+
+  <!-- ========================================================================
+       TRADITIONAL TAMIL INVITATION LETTER & PARENTS / FAMILY
+       ======================================================================== -->
+  <section id="letter">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eb">அன்புடையீர் வணக்கம்,</p>
+        <h2 class="t gold">அன்பு அழைப்பு</h2>
+        <div class="div"><i></i><b></b><i></i></div>
+      </div>
+
+      <div class="letter rv">
+        <p>
+          இறைவன் திருவருளால் நடைபெறும் எங்கள் இல்லத் திருமண விழாவிற்குத் தாங்கள் தங்கள் சுற்றமும் நட்பும் சூழ வருகை தந்து மணமக்களை வாழ்த்தியருள அன்புடன் அழைக்கின்றோம். திருமண நாள்: <b>10 &amp; 11 பிப்ரவரி 2027</b>, முகூர்த்தம்: <b>புதன்கிழமை, 11 பிப்ரவரி 2027 காலை 6:00 – 7:30 மணி</b>.
+        </p>
+      </div>
+
+      <div class="fam">
+        <!-- Groom's Parents Card -->
+        <div class="fc rv">
+          <small>மணமகன் பெற்றோர்</small>
+          <p class="who gold">திரு. K. சிவகுமார் &amp;<br>திருமதி. S. கவிதா</p>
+          <p class="job">மணமகன்: சியாம் (Syam)</p>
+        </div>
+
+        <!-- Bride's Parents Card -->
+        <div class="fc rv">
+          <small>மணமகள் பெற்றோர்</small>
+          <p class="who gold">திரு. M. ராமச்சந்திரன் &amp;<br>திருமதி. R. லதா</p>
+          <p class="job">மணமகள்: திவ்யா லட்சுமி (Divya Lakshmi)</p>
+        </div>
+      </div>
+
+      <div class="letter rv">
+        <p>
+          மேற்படி திருமணம் மற்றும் வரவேற்பு, நிச்சயதார்த்த நிகழ்வுகள் <b>அஜந்தா விஜய் சங்கர் மஹால், வேளச்சேரி மெயின் ரோடு, சென்னை</b>யில் நடைபெற உள்ளதால் தங்கள் வருகையை மகிழ்ச்சியுடன் எதிர்பார்க்கிறோம்.
+        </p>
+        <p class="eb" style="margin-top:10px">இங்ஙனம்,</p>
+      </div>
+
+      <div class="sg rv">
+        <div>
+          <b>திரு. K. சிவகுமார்</b><br>
+          <b>திருமதி. S. கவிதா</b>
+        </div>
+        <div>
+          <b>திரு. M. ராமச்சந்திரன்</b><br>
+          <b>திருமதி. R. லதா</b>
+        </div>
+      </div>
+
+      <p class="eb rv" style="margin-top:26px">(இரு இல்ல அழைப்பு)</p>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       LIVE COUNTDOWN TIMER SECTION
+       ======================================================================== -->
+  <section id="cd">
+    <div class="wrap rv">
+      <p class="eb">முகூர்த்தத்திற்கு இன்னும்…</p>
+      <h2 class="t gold">திருமணத்திற்கு இன்னும்</h2>
+      <div class="div"><i></i><b></b><i></i></div>
+      <p>முகூர்த்தம்: <b style="color:var(--g2)">புதன்கிழமை, 11 பிப்ரவரி 2027 காலை 6:00 – 7:30 மணி</b></p>
+      
+      <div class="cdg">
+        <div class="cdi"><b class="gold" id="d">00</b><span>நாட்கள்</span></div>
+        <div class="cdi"><b class="gold" id="h">00</b><span>மணி</span></div>
+        <div class="cdi"><b class="gold" id="m">00</b><span>நிமிடம்</span></div>
+        <div class="cdi"><b class="gold" id="s">00</b><span>வினாடி</span></div>
+      </div>
+
+      <div id="done">
+        <h3 class="gold" style="font-size:1.6rem;line-height:1.6">மங்கள முகூர்த்த நேரம் வந்துவிட்டது</h3>
+        <p>மணமக்களை வாழ்த்தியருள்க.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       EVENTS SECTION (ENGAGEMENT, RECEPTION & MUHURTHAM)
+       ======================================================================== -->
+  <section id="ev">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eb">நிகழ்ச்சிகள் (Events)</p>
+        <h2 class="t gold">நிச்சயதார்த்தம், வரவேற்பு &amp; திருமணம்</h2>
+        <div class="div"><i></i><b></b><i></i></div>
+      </div>
+
+      <div class="ev">
+        <!-- Engagement Event Card -->
+        <article class="card rv">
+          <div>
+            <span class="tag">10 பிப்ரவரி</span>
+            <h3 class="gold">நிச்சயதார்த்தம்<br><span style="font-size:1rem;color:var(--g2)">(Engagement)</span></h3>
+            <div class="info">
+              <p><b style="color:var(--g2)">10 பிப்ரவரி 2027</b></p>
+              <p>மாலை 6:00 மணி முதல்</p>
+              <p style="font-size:.92rem;color:var(--g2)">அஜந்தா விஜய் சங்கர் மஹால், சென்னை</p>
+            </div>
+          </div>
+          <button class="btn" onclick="gcal('e')">+ நாள்காட்டியில் சேர்</button>
+        </article>
+
+        <!-- Reception Event Card -->
+        <article class="card rv">
+          <div>
+            <span class="tag">10 பிப்ரவரி</span>
+            <h3 class="gold">வரவேற்பு<br><span style="font-size:1rem;color:var(--g2)">(Reception)</span></h3>
+            <div class="info">
+              <p><b style="color:var(--g2)">10 பிப்ரவரி 2027</b></p>
+              <p>இரவு 7:00 மணி முதல்</p>
+              <p style="font-size:.92rem;color:var(--g2)">அஜந்தா விஜய் சங்கர் மஹால், சென்னை</p>
+            </div>
+          </div>
+          <button class="btn" onclick="gcal('r')">+ நாள்காட்டியில் சேர்</button>
+        </article>
+
+        <!-- Wedding Muhurtham Event Card -->
+        <article class="card main rv">
+          <div>
+            <span class="tag">11 பிப்ரவரி • புதன்கிழமை</span>
+            <h3 class="gold">திருமணம்<br><span style="font-size:1rem;color:var(--g2)">(Muhurtham)</span></h3>
+            <div class="info">
+              <p><b style="color:var(--g2)">புதன்கிழமை, 11 பிப்ரவரி 2027</b></p>
+              <p>காலை 6:00 – 7:30 மணி</p>
+              <p style="font-size:.92rem;color:var(--g2)">அஜந்தா விஜய் சங்கர் மஹால், சென்னை</p>
+            </div>
+          </div>
+          <button class="btn gd" onclick="gcal('w')">+ முகூர்த்தத்தைச் சேமி</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       VENUE & INTERACTIVE MAP CARD
+       ======================================================================== -->
+  <section id="vn">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eb">திருமண மண்டபம்</p>
+        <h2 class="t gold">நிகழ்விடம்</h2>
+        <div class="div"><i></i><b></b><i></i></div>
+      </div>
+
+      <div class="vb rv">
+        <h3 class="gold">அஜந்தா விஜய் சங்கர் மஹால்</h3>
+        <p>Ajantha Vijaya Shankar Mahal<br>வேளச்சேரி மெயின் ரோடு, சென்னை (Velachery Main Road, Chennai)</p>
+        
+        <a class="map" target="_blank" rel="noopener" aria-label="வரைபடத்தில் திற" href="https://www.google.com/maps/search/?api=1&query=Ajantha+Vijaya+Shankar+Mahal+Velachery+Main+Road+Chennai">
+          <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="400" height="240" fill="#0B4152"/>
+            <g stroke="rgba(212,175,55,.16)">
+              <path d="M0 50H400M0 110H400M0 170H400M70 0V240M150 0V240M250 0V240M330 0V240"/>
+            </g>
+            <path d="M-10 190 L410 80" stroke="#E5C675" stroke-opacity=".5" stroke-width="9" fill="none"/>
+            <path d="M120 -10 L240 250" stroke="#E5C675" stroke-opacity=".35" stroke-width="7" fill="none"/>
+            <circle cx="200" cy="105" r="55" fill="rgba(212,175,55,.14)"/>
+            <path d="M200 140 C178 112 170 98 170 86 a30 30 0 0 1 60 0 c0 12 -8 26 -30 54z" fill="#D4AF37" stroke="#FFF3C4" stroke-width="2"/>
+            <circle cx="200" cy="86" r="11" fill="#062630"/>
+          </svg>
+          <em>View Location on Google Maps • வரைபடத்தில் காண தொடவும்</em>
+        </a>
+
+        <div class="vbt">
+          <a class="btn gd" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Ajantha+Vijaya+Shankar+Mahal+Velachery+Main+Road+Chennai">வழி காட்டு</a>
+          <button class="btn" onclick="cp()">முகவரியை நகலெடு</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER & TOAST NOTIFICATION
+       ======================================================================== -->
+  <footer>
+    <p style="font-size:1.1rem;max-width:560px;margin:0 auto">தங்கள் வருகையும் வாழ்த்தும் எங்கள் புதிய வாழ்வைச் செழிக்கச் செய்யும்.</p>
+    <div class="row">
+      <button class="btn" onclick="sh()">அழைப்பைப் பகிர்</button>
+      <button class="btn" onclick="rs()">முத்திரையைக் காண்க</button>
+    </div>
+    <p class="nm1 gold" style="margin-top:22px">சியாம் &amp; திவ்யா லட்சுமி</p>
+    <p class="eb">10 &amp; 11 பிப்ரவரி 2027 • சென்னை</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       INTERACTIVE APPLICATION LOGIC
+       ======================================================================== -->
+  <script>
+    var $ = function(id) {
+      return document.getElementById(id);
+    };
+
+    var env = $('env');
+    var bd = document.body;
+
+    /**
+     * Opens the wax-sealed silk envelope, plays the Web Audio harmonic chime,
+     * and unlocks scrolling on the document.
+     */
+    function op() {
+      chime();
+      env.classList.add('open');
+      bd.classList.remove('locked');
+    }
+
+    /**
+     * Scrolls back to top and re-seals the silk envelope overlay.
+     */
+    function rs() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      env.classList.remove('open');
+      bd.classList.add('locked');
+    }
+
+    $('seal').onclick = op;
+    $('tap').onclick = op;
+
+    /**
+     * Synthesizes a gentle ascending harmonic chime (C5, E5, G5, C6)
+     * using the Web Audio API without external audio files.
+     */
+    function chime() {
+      try {
+        var AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        var ctx = new AudioCtx();
+        var freqs = [523.25, 659.25, 783.99, 1046.5];
+
+        freqs.forEach(function(freq, i) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          var startTime = ctx.currentTime + i * 0.11;
+
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.06, startTime + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.1);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(startTime);
+          osc.stop(startTime + 1.15);
+        });
+      } catch (e) {
+        // Silently ignore if audio context is blocked
+      }
+    }
+
+    /**
+     * Live Countdown Timer to Muhurtham: 11 Feb 2027, 06:00 AM IST (+05:30)
+     */
+    (function initCountdown() {
+      var targetTime = new Date('2027-02-11T06:00:00+05:30').getTime();
+
+      function pad(n) {
+        return n < 10 ? '0' + n : '' + n;
+      }
+
+      function tick() {
+        var diff = targetTime - Date.now();
+        if (diff <= 0) {
+          ['d', 'h', 'm', 's'].forEach(function(id) {
+            $(id).textContent = '00';
+          });
+          $('done').style.display = 'block';
+          return;
+        }
+        $('d').textContent = pad(Math.floor(diff / 864e5));
+        $('h').textContent = pad(Math.floor((diff / 36e5) % 24));
+        $('m').textContent = pad(Math.floor((diff / 6e4) % 60));
+        $('s').textContent = pad(Math.floor((diff / 1e3) % 60));
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    })();
+
+    /**
+     * Displays a transient toast notification banner at the bottom of the screen.
+     */
+    var toastTimer;
+    function toast(msg) {
+      var el = $('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        el.classList.remove('show');
+      }, 3000);
+    }
+
+    var LOC = 'அஜந்தா விஜய் சங்கர் மஹால், வேளச்சேரி மெயின் ரோடு, சென்னை (Ajantha Vijaya Shankar Mahal, Velachery Main Road, Chennai)';
+
+    /**
+     * Opens Google Calendar with pre-filled event details for Engagement ('e'),
+     * Reception ('r'), or Muhurtham ('w') in IST converted to UTC.
+     */
+    function gcal(type) {
+      var title = 'Syam & Divya Lakshmi - Wedding Muhurtham';
+      var dates = '20270211T003000Z/20270211T020000Z'; // 11 Feb 2027 06:00 - 07:30 IST
+
+      if (type === 'e') {
+        title = 'Syam & Divya Lakshmi - Engagement';
+        dates = '20270210T123000Z/20270210T133000Z'; // 10 Feb 2027 18:00 - 19:00 IST
+      } else if (type === 'r') {
+        title = 'Syam & Divya Lakshmi - Wedding Reception';
+        dates = '20270210T133000Z/20270210T163000Z'; // 10 Feb 2027 19:00 - 22:00 IST
+      }
+
+      var location = 'Ajantha Vijaya Shankar Mahal, Velachery Main Road, Chennai';
+
+      var url = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+                '&text=' + encodeURIComponent(title) +
+                '&dates=' + dates +
+                '&location=' + encodeURIComponent(location);
+
+      window.open(url, '_blank', 'noopener');
+    }
+
+    /**
+     * Copies text to clipboard using fallback textarea method for iframe compatibility,
+     * falling back to navigator.clipboard when available.
+     */
+    function copyTextToClipboard(text, successMsg, failMsg) {
+      function fallbackCopy() {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          var ok = document.execCommand('copy');
+          toast(ok ? successMsg : failMsg);
+        } catch (e) {
+          toast(failMsg);
+        }
+        ta.remove();
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function() {
+          toast(successMsg);
+        }, fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    /**
+     * Copies the Tamil venue address to the clipboard.
+     */
+    function cp() {
+      copyTextToClipboard(LOC, 'முகவரி நகலெடுக்கப்பட்டது', 'நகலெடுக்க இயலவில்லை');
+    }
+
+    /**
+     * Shares the Tamil wedding invitation summary via Web Share API or copies to clipboard.
+     */
+    function sh() {
+      var shareText = '🙏 திருமண அழைப்பிதழ் 🙏
+
+' +
+                      'சியாம் & திவ்யா லட்சுமி (Syam & Divya Lakshmi)
+' +
+                      'திருமண நாள்: 10 & 11 பிப்ரவரி 2027
+' +
+                      'முகூர்த்தம்: புதன்கிழமை, 11 பிப்ரவரி 2027 காலை 6:00 – 7:30 மணி
+' +
+                      'நிச்சயதார்த்தம்: 10 பிப்ரவரி மாலை 6:00 மணி முதல்
+' +
+                      'வரவேற்பு: 10 பிப்ரவரி இரவு 7:00 மணி முதல்
+' +
+                      'இடம்: அஜந்தா விஜய் சங்கர் மஹால், வேளச்சேரி மெயின் ரோடு, சென்னை
+
+' +
+                      'அன்புடன் அழைக்கின்றோம்.';
+
+      if (navigator.share) {
+        navigator.share({
+          title: 'திருமண அழைப்பிதழ்',
+          text: shareText,
+          url: window.location.href
+        }).catch(function() {});
+      } else {
+        copyTextToClipboard(
+          shareText + '
+' + window.location.href,
+          'அழைப்பு விவரம் நகலெடுக்கப்பட்டது',
+          'பகிர இயலவில்லை'
+        );
+      }
+    }
+
+    /**
+     * IntersectionObserver for smooth scroll reveal animations.
+     */
+    (function initScrollReveal() {
+      var items = document.querySelectorAll('.rv');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function(el) {
+          el.classList.add('on');
+        });
+        return;
+      }
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('on');
+          }
+        });
+      }, { threshold: 0.1 });
+
+      items.forEach(function(el) {
+        observer.observe(el);
+      });
+    })();
+
+    /**
+     * Ambient Floating Gold & Teal Particle Canvas Animation.
+     */
+    (function initParticles() {
+      var canvas = $('pt');
+      var ctx = canvas.getContext('2d');
+      var W, H;
+      var particles = [];
+
+      function resize() {
+        W = canvas.width = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+
+      var count = Math.min(30, Math.floor(window.innerWidth / 34));
+      for (var i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * W,
+          y: Math.random() * H,
+          r: Math.random() * 2.2 + 0.9,
+          vy: Math.random() * 0.35 + 0.12,
+          vx: (Math.random() - 0.5) * 0.3,
+          a: Math.random() * 0.45 + 0.2,
+          isTeal: i % 3 === 0
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, W, H);
+        particles.forEach(function(p) {
+          p.y += p.vy;
+          p.x += p.vx;
+
+          if (p.y > H + 10) {
+            p.y = -10;
+            p.x = Math.random() * W;
+          }
+          if (p.x < -10) p.x = W + 10;
+          if (p.x > W + 10) p.x = -10;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.isTeal
+            ? 'rgba(126, 224, 232, ' + p.a + ')'
+            : 'rgba(212, 175, 55, ' + p.a + ')';
+          ctx.fill();
+        });
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('load', animate);
+    })();
+  </script>
+</body>
+</html>
